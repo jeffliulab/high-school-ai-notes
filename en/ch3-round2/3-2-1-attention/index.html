@@ -24,7 +24,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -32,10 +32,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -58,7 +58,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4327,7 +4327,7 @@
 </ul>
 </div>
 <h2 id="_1">先说说它到底想解决什么麻烦<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
-<p>我们在 <a href="../3-1-2-embeddings/">1.2 嵌入表示</a> 里已经学会了把每个词变成一个向量。可一句话不是一堆孤立的词，词和词之间是有关系的。来看一句很经典的英文：<em>The animal didn't cross the street because </em><em>it</em><em> was too tired.</em> 这里的 <em>it</em> 到底指谁？是 <em>animal</em> 还是 <em>street</em>？人一眼就知道是 <em>animal</em>，因为"太累了"只能形容动物。但模型要想答对，就得让 <em>it</em> 这个词"回头看一眼"前面所有的词，并且<strong>重点看 <em>animal</em></strong>。</p>
+<p>我们在 <a href="../3-1-2-embeddings/">1.2 嵌入表示</a> 里已经学会了把每个词变成一个向量。可一句话不是一堆孤立的词，词和词之间是有关系的。来看一句很经典的英文：<em>The animal didn't cross the street because <strong>it</strong> was too tired.</em> 这里的 <em>it</em> 到底指谁？是 <em>animal</em> 还是 <em>street</em>？人一眼就知道是 <em>animal</em>，因为"太累了"只能形容动物。但模型要想答对，就得让 <em>it</em> 这个词"回头看一眼"前面所有的词，并且<strong>重点看 <em>animal</em></strong>。</p>
 <p>在注意力出现之前，主流办法是循环网络（RNN），它像传话游戏一样把信息一个词一个词往后传。问题是，传得越远，前面的信息就丢得越多——等传到 <em>it</em> 的时候，<em>animal</em> 早就被稀释得快没影了。这就是所谓的<strong>长程依赖（long-range dependency）</strong>难题：离得远的词之间，关系很难建立。</p>
 <p>注意力机制换了个思路：<strong>与其费劲地把信息一站站接力，不如让每个词都能一步直达地去看其他任何一个词</strong>，并且自己决定"该多看谁、少看谁"。两个词隔得再远，中间也只有一步距离。这个看似简单的转变，正是后面 <a href="../3-2-2-transformer/">2.2 Transformer 架构</a> 能横扫 NLP 乃至整个深度学习的根基。</p>
 <h2 id="_2">一个核心比喻：去图书馆查一张"软字典"<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
@@ -4575,10 +4575,10 @@ q_1\cdot k_1 = 1,\quad q_1\cdot k_2 = 0,\quad q_1\cdot k_3 = 1.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "navigation.top", "navigation.path", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/katex.js"></script>
       
